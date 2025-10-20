@@ -75,11 +75,15 @@ When selecting third party tools to integrate, consideration should involve mini
 
 ### Testing and Assertion Guidelines
 
-- TODO
+- # TODO(init): define
 
 ### Systems
 
 Darwin support will not be a consideration for the foreseeable future
+
+## Contributing
+
+- # TODO(init): add guidance
 
 ## Third party tooling integration
 
