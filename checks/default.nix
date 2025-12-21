@@ -1,7 +1,7 @@
 {
   inputs,
   system,
-  pkgs,
+  #  pkgs,
   ...
 }:
 {
@@ -29,7 +29,6 @@
       check-executables-have-shebangs.enable = true;
       check-shebang-scripts-are-executable.enable = false;
       check-merge-conflicts.enable = true;
-      detect-private-keys.enable = true; # NOTE: This conflicts with us using git-crypt now, as the key will be encrypted
       fix-byte-order-marker.enable = true;
       mixed-line-endings.enable = true;
       trim-trailing-whitespace.enable = true;
@@ -43,7 +42,7 @@
       };
 
       # nix
-      nixfmt-rfc-style.enable = true;
+      nixfmt.enable = true;
       deadnix = {
         enable = true;
         settings = {
@@ -66,13 +65,12 @@
 
       end-of-file-fixer.enable = true;
 
-      git-crypt-check = {
+      unwanted-builtins = {
         enable = true;
-        name = "git-crypt encryption check";
-        entry = "${./git-crypt-check.sh}";
-        files = ".*"; # or whatever pattern matches your encrypted files
+        name = "unwanted builtins function calls";
+        entry = "${./unwanted-builtins.sh}";
+        files = ".*";
         language = "script";
-        #pass_on_error = false;
       };
     };
   };
