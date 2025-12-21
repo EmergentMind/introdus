@@ -14,7 +14,19 @@
       flake = {
         overlays = import ./overlays { inherit inputs lib; };
         # Builds the introdus library for use in an external flake
-        mkLib = lib: secrets: import ./lib { inherit lib secrets; };
+        lib = {
+          mkLib = lib: secrets: import ./lib { inherit lib secrets; };
+          preCommitHooks = import ./checks/hooks.nix;
+        };
+        nixosModules = {
+          default = self.nixosModules.introdus;
+          introdus = ./modules/nixos;
+        };
+
+        homeManagerModules = {
+          default = self.homeManagerModules.introdus;
+          introdus = ./modules/home;
+        };
       };
       systems = [
         "x86_64-linux"
@@ -34,6 +46,7 @@
           };
           checks = import ./checks {
             inherit
+              self
               inputs
               pkgs
               system

@@ -11,6 +11,9 @@
   checks,
   ...
 }:
+let
+  lib = pkgs.lib;
+in
 {
   default = pkgs.mkShell {
     NIX_CONFIG = "extra-experimental-features = nix-command flakes pipe-operators";
@@ -18,7 +21,7 @@
     inherit (checks.pre-commit-check) shellHook;
     buildInputs = checks.pre-commit-check.enabledPackages;
 
-    nativeBuildInputs = builtins.attrValues {
+    nativeBuildInputs = lib.attrValues {
       inherit (pkgs)
         nix
         nh
@@ -26,6 +29,7 @@
         just
         pre-commit
         deadnix
+        ripgrep
         ;
     };
   };

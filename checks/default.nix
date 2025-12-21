@@ -1,10 +1,14 @@
 {
+  self,
   inputs,
   system,
-  #  pkgs,
+  pkgs,
   ...
 }:
-{
+let
+  lib = pkgs.lib;
+in
+rec {
   # NOTE: off for now to avoid build failure on empty dirs
   # bats-test =
   #   pkgs.runCommand "bats-test"
@@ -21,17 +25,7 @@
   pre-commit-check = inputs.pre-commit-hooks.lib.${system}.run {
     src = ./.;
     default_stages = [ "pre-commit" ];
-    # NOTE: Hooks are run in alphabetical order
-    hooks = {
-      # General
-      check-added-large-files.enable = true;
-      check-case-conflicts.enable = true;
-      check-executables-have-shebangs.enable = true;
-      check-shebang-scripts-are-executable.enable = false;
-      check-merge-conflicts.enable = true;
-      fix-byte-order-marker.enable = true;
-      mixed-line-endings.enable = true;
-      trim-trailing-whitespace.enable = true;
+    hooks = lib.recursiveUpdate self.lib.preCommitHooks {
       destroyed-symlinks = {
         enable = true;
         name = "destroyed-symlinks";
@@ -39,38 +33,6 @@
         package = inputs.pre-commit-hooks.checks.${system}.pre-commit-hooks;
         entry = "${inputs.pre-commit-hooks.checks.${system}.pre-commit-hooks}/bin/destroyed-symlinks";
         types = [ "symlink" ];
-      };
-
-      # nix
-      nixfmt.enable = true;
-      deadnix = {
-        enable = true;
-        settings = {
-          noLambdaArg = true;
-        };
-      };
-      # statix.enable = true;
-
-      # shellscripts
-      shfmt.enable = true;
-      shellcheck.enable = true;
-
-      # python
-      ruff.enable = true;
-
-      # rust
-      rustfmt.enable = true;
-      clippy.enable = true;
-      cargo-check.enable = true;
-
-      end-of-file-fixer.enable = true;
-
-      unwanted-builtins = {
-        enable = true;
-        name = "unwanted builtins function calls";
-        entry = "${./unwanted-builtins.sh}";
-        files = ".*";
-        language = "script";
       };
     };
   };
